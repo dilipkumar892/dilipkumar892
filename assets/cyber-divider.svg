@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 18" width="1000" height="18" role="presentation">
+  <defs>
+    <linearGradient id="divLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050811" stop-opacity="0" />
+      <stop offset="20%" stop-color="#00F7FF" stop-opacity="0.7" />
+      <stop offset="50%" stop-color="#7B2FF7" stop-opacity="1" />
+      <stop offset="80%" stop-color="#38BDF8" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#050811" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="laserPulse" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F7FF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#00F7FF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes sweep {
+      0% { transform: translateX(-220px); }
+      100% { transform: translateX(1020px); }
+    }
+    .beam { animation: sweep 3.6s ease-in-out infinite; }
+  </style>
+  <rect x="0" y="8" width="1000" height="2" rx="1" fill="url(#divLine)" />
+  <rect x="0" y="7" width="180" height="4" rx="2" fill="url(#laserPulse)" class="beam" />
+  <polygon points="500,3 506,9 500,15 494,9" fill="#00F7FF" opacity="0.9" />
+</svg>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dilipkumar892 &#x2022; 3D Profile Studio</title>
+  <style>
+    :root {
+      --bg: #050811;
+      --panel: rgba(15, 23, 42, 0.72);
+      --border: rgba(56, 189, 248, 0.25);
+      --accent: #00f7ff;
+      --accent2: #7b2ff7;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 40%),
+        radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--accent2) 18%, transparent), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+      line-height: 1.5;
+      transition: background 0.3s ease;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; display: grid; gap: 20px; }
+    .glass {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 { font-size: 20px; letter-spacing: 0.4px; color: var(--accent); }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--accent); margin-bottom: 10px; }
+    .sub { font-size: 13px; color: var(--muted); }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, .btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      text-decoration: none;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    button:hover, .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    button.active {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent2) 32%, transparent));
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; }
+    .preview-img {
+      width: 100%;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid rgba(30, 41, 59, 0.9);
+      background: #050811;
+    }
+    .controls { display: grid; gap: 10px; }
+    label.row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    select, input[type="number"], input[type="text"], input[type="color"] {
+      background: #0b1120;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+    }
+    input[type="text"] { width: 170px; }
+    input[type="checkbox"] { accent-color: var(--accent); width: 17px; height: 17px; }
+    pre {
+      background: #050811;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+      font-family: "Fira Code", Consolas, monospace;
+      font-size: 12px;
+      color: #7dd3fc;
+      margin-top: 8px;
+      max-height: 240px;
+    }
+    .card-hdr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .swatch {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    footer { text-align: center; font-size: 12px; color: var(--muted); padding-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="glass">
+      <div>
+        <h1>&#x26A1; dilipkumar892 &#x2022; 3D Profile Studio</h1>
+        <p class="sub">Interactive graphical preview, theme presets, 3D JSON generator &amp; workflow command builder</p>
+      </div>
+      <div class="pills">
+        <a class="btn" href="https://github.com/dilipkumar892/dilipkumar892" target="_blank" rel="noreferrer">View README</a>
+        <a class="btn" href="https://github.com/dilipkumar892/dilipkumar892/actions" target="_blank" rel="noreferrer">GitHub Actions</a>
+      </div>
+    </header>
+
+    <section class="glass">
+      <div class="card-hdr">
+        <h2 style="margin:0;">Theme Color Presets</h2>
+        <div class="pills" id="presetBar">
+          <button type="button" data-preset="cyber" class="active"><span class="swatch" style="background:#00F7FF"></span>Cyber Cyan</button>
+          <button type="button" data-preset="matrix"><span class="swatch" style="background:#22C55E"></span>Matrix Emerald</button>
+          <button type="button" data-preset="synthwave"><span class="swatch" style="background:#F472B6"></span>Synthwave Magenta</button>
+          <button type="button" data-preset="slate"><span class="swatch" style="background:#94A3B8"></span>Minimal Slate</button>
+        </div>
+      </div>
+      <p class="sub">Pick a preset to restyle the Studio and auto-generate matching <code>snake.yml</code> colors and <code>profile-3d-contrib/settings.json</code>.</p>
+    </section>
+
+    <section class="glass">
+      <h2>3D Animated Hero Logo</h2>
+      <img class="preview-img" src="../assets/hero-logo-3d.svg" alt="3D Animated Hero Logo" />
+      <img class="preview-img" style="border:none;margin-top:12px;background:transparent;" src="../assets/cyber-divider.svg" alt="" />
+    </section>
+
+    <div class="grid-2">
+      <section class="glass">
+        <div class="card-hdr">
+          <h2 style="margin:0;">3D Contribution Graph</h2>
+          <div class="pills">
+            <button id="btn3dRainbow" class="active" type="button">Rainbow</button>
+            <button id="btn3dNight" type="button">Night View</button>
+          </div>
+        </div>
+        <img id="img3d" class="preview-img" src="../profile-3d-contrib/profile-night-rainbow.svg" alt="3D Contribution Graph" />
+      </section>
+
+      <section class="glass">
+        <div class="card-hdr">
+          <h2 style="margin:0;">Animated Snake</h2>
+          <div class="pills">
+            <button id="btnSnakeDark" class="active" type="button">Dark</button>
+            <button id="btnSnakeLight" type="button">Light</button>
+          </div>
+        </div>
+        <img id="imgSnake" class="preview-img" src="../profile-3d-contrib/github-contribution-grid-snake-dark.svg" alt="Contribution Snake Animation" />
+      </section>
+    </div>
+
+    <section class="glass">
+      <h2>Graphical Workstation HUD</h2>
+      <img class="preview-img" src="../assets/workstation-hud.svg" alt="Workstation HUD" />
+    </section>
+
+    <div class="grid-2">
+      <section class="glass">
+        <h2>Sync &amp; Snake Options</h2>
+        <div class="controls">
+          <label class="row">
+            <span>Project Layout</span>
+            <select id="optLayout">
+              <option value="grid" selected>Grid (2-column cards)</option>
+              <option value="list">List (compact table)</option>
+            </select>
+          </label>
+          <label class="row">
+            <span>Max Additional Repos (0&#x2013;20)</span>
+            <input id="optMax" type="number" min="0" max="20" value="2" />
+          </label>
+          <label class="row">
+            <span>Filter Languages (CSV)</span>
+            <input id="optFilterLang" type="text" placeholder="e.g. PowerShell,Python" />
+          </label>
+          <label class="row"><span>Prioritize Pinned Repos (GraphQL)</span><input id="optPinned" type="checkbox" /></label>
+          <label class="row"><span>Show Latest Release Badges</span><input id="optReleases" type="checkbox" /></label>
+          <label class="row"><span>Include Forked Repos</span><input id="optForks" type="checkbox" /></label>
+          <label class="row"><span>Show Last-Updated Badge</span><input id="optUpdated" type="checkbox" /></label>
+          <label class="row"><span>Show Repo Topic Pills</span><input id="optTopics" type="checkbox" /></label>
+          <label class="row"><span>Show Portfolio Summary Bar</span><input id="optSummary" type="checkbox" checked /></label>
+          <label class="row"><span>Export Snake GIF (snake.yml)</span><input id="optGif" type="checkbox" /></label>
+          <label class="row"><span>Dry Run (preview only)</span><input id="optDryRun" type="checkbox" checked /></label>
+          <label class="row"><span>Dark Snake Color</span><input id="optDarkSnake" type="color" value="#00f7ff" /></label>
+          <label class="row"><span>Light Snake Color</span><input id="optLightSnake" type="color" value="#7b2ff7" /></label>
+        </div>
+      </section>
+
+      <section class="glass">
+        <div class="card-hdr">
+          <h2 style="margin:0;">Generated Commands</h2>
+          <button id="btnCopySync" type="button">Copy Sync Cmd</button>
+        </div>
+        <p class="sub">Run locally with Node.js 18+ or mirror values in <strong>Actions &rarr; Run workflow</strong>:</p>
+        <pre id="outSync"></pre>
+        <div class="card-hdr" style="margin-top:14px;margin-bottom:4px;">
+          <h2 style="margin:0;">Validator &amp; Snake Inputs</h2>
+          <button id="btnCopyVal" type="button">Copy Validate</button>
+        </div>
+        <pre id="outValidate">node scripts/validate-readme.js --check-links --strict</pre>
+        <pre id="outSnake"></pre>
+      </section>
+    </div>
+
+    <section class="glass">
+      <div class="card-hdr">
+        <h2 style="margin:0;">Custom 3D Graph Theme (<code>profile-3d-contrib/settings.json</code>)</h2>
+        <div class="pills">
+          <button id="btnCopyJson" type="button">Copy JSON</button>
+          <button id="btnDownloadJson" type="button">Download settings.json</button>
+        </div>
+      </div>
+      <p class="sub">Matches your selected theme preset above. Replace <code>profile-3d-contrib/settings.json</code> to apply on the next <code>profile-3d.yml</code> run.</p>
+      <pre id="outJson"></pre>
+    </section>
+
+    <footer>Zero-dependency Studio &#x2022; Deployable via GitHub Pages (<code>.github/workflows/pages.yml</code>)</footer>
+  </div>
+
+  <div id="toast" class="toast">Copied to clipboard</div>
+
+  <script>
+    const PRESETS = {
+      cyber: {
+        bg: '#050811', accent: '#00F7FF', accent2: '#7B2FF7', border: 'rgba(56, 189, 248, 0.25)',
+        darkSnake: '#00f7ff', lightSnake: '#7b2ff7',
+        rainbow: ['#1E293B', '#0284C7', '#00F7FF', '#A855F7', '#F472B6'],
+        night: ['#161B22', '#0E7490', '#00B4D8', '#00F7FF', '#34D399'],
+        radar: '#7B2FF7', radar2: '#38BDF8'
+      },
+      matrix: {
+        bg: '#040C07', accent: '#22C55E', accent2: '#10B981', border: 'rgba(34, 197, 94, 0.25)',
+        darkSnake: '#22c55e', lightSnake: '#15803d',
+        rainbow: ['#0F1F15', '#14532D', '#16A34A', '#22C55E', '#86EFAC'],
+        night: ['#0D1610', '#065F46', '#059669', '#10B981', '#6EE7B7'],
+        radar: '#22C55E', radar2: '#10B981'
+      },
+      synthwave: {
+        bg: '#0E061A', accent: '#F472B6', accent2: '#8B5CF6', border: 'rgba(244, 114, 182, 0.28)',
+        darkSnake: '#f472b6', lightSnake: '#7c3aed',
+        rainbow: ['#1F1133', '#7E22CE', '#C026D3', '#F472B6', '#FDE047'],
+        night: ['#1B102B', '#4C1D95', '#7C3AED', '#EC4899', '#38BDF8'],
+        radar: '#F472B6', radar2: '#8B5CF6'
+      },
+      slate: {
+        bg: '#090C12', accent: '#94A3B8', accent2: '#38BDF8', border: 'rgba(148, 163, 184, 0.24)',
+        darkSnake: '#38bdf8', lightSnake: '#334155',
+        rainbow: ['#1E293B', '#334155', '#475569', '#94A3B8', '#E2E8F0'],
+        night: ['#111827', '#1F2937', '#374151', '#60A5FA', '#DBEAFE'],
+        radar: '#38BDF8', radar2: '#94A3B8'
+      }
+    };
+
+    let activePreset = PRESETS.cyber;
+
+    const img3d = document.getElementById('img3d');
+    const imgSnake = document.getElementById('imgSnake');
+    const btn3dRainbow = document.getElementById('btn3dRainbow');
+    const btn3dNight = document.getElementById('btn3dNight');
+    const btnSnakeDark = document.getElementById('btnSnakeDark');
+    const btnSnakeLight = document.getElementById('btnSnakeLight');
+
+    btn3dRainbow.addEventListener('click', () => {
+      img3d.src = '../profile-3d-contrib/profile-night-rainbow.svg';
+      btn3dRainbow.classList.add('active'); btn3dNight.classList.remove('active');
+    });
+    btn3dNight.addEventListener('click', () => {
+      img3d.src = '../profile-3d-contrib/profile-night-view.svg';
+      btn3dNight.classList.add('active'); btn3dRainbow.classList.remove('active');
+    });
+    btnSnakeDark.addEventListener('click', () => {
+      imgSnake.src = '../profile-3d-contrib/github-contribution-grid-snake-dark.svg';
+      btnSnakeDark.classList.add('active'); btnSnakeLight.classList.remove('active');
+    });
+    btnSnakeLight.addEventListener('click', () => {
+      imgSnake.src = '../profile-3d-contrib/github-contribution-grid-snake.svg';
+      btnSnakeLight.classList.add('active'); btnSnakeDark.classList.remove('active');
+    });
+
+    function buildSettingsJson(p) {
+      return JSON.stringify([
+        {
+          type: 'normal',
+          fileName: 'profile-night-rainbow.svg',
+          backgroundColor: p.bg,
+          foregroundColor: '#CBD5E1',
+          strongColor: p.accent,
+          weakColor: '#64748B',
+          radarColor: p.radar,
+          growingAnimation: true,
+          contribColors: p.rainbow
+        },
+        {
+          type: 'normal',
+          fileName: 'profile-night-view.svg',
+          backgroundColor: '#0B1020',
+          foregroundColor: '#CBD5E1',
+          strongColor: p.accent,
+          weakColor: '#64748B',
+          radarColor: p.radar2,
+          growingAnimation: true,
+          contribColors: p.night
+        }
+      ], null, 2);
+    }
+
+    function applyPreset(name) {
+      const p = PRESETS[name] || PRESETS.cyber;
+      activePreset = p;
+      const root = document.documentElement.style;
+      root.setProperty('--bg', p.bg);
+      root.setProperty('--accent', p.accent);
+      root.setProperty('--accent2', p.accent2);
+      root.setProperty('--border', p.border);
+      document.getElementById('optDarkSnake').value = p.darkSnake;
+      document.getElementById('optLightSnake').value = p.lightSnake;
+      document.querySelectorAll('#presetBar button').forEach((b) => {
+        b.classList.toggle('active', b.dataset.preset === name);
+      });
+      updateOutputs();
+    }
+
+    document.querySelectorAll('#presetBar button').forEach((btn) => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+    });
+
+    const ids = ['optLayout','optMax','optFilterLang','optPinned','optReleases','optForks','optUpdated','optTopics','optSummary','optGif','optDryRun','optDarkSnake','optLightSnake'];
+    const outSync = document.getElementById('outSync');
+    const outSnake = document.getElementById('outSnake');
+    const outValidate = document.getElementById('outValidate');
+    const outJson = document.getElementById('outJson');
+    const toast = document.getElementById('toast');
+
+    function updateOutputs() {
+      const layout = document.getElementById('optLayout').value;
+      const maxVal = Math.max(0, Math.min(20, Number(document.getElementById('optMax').value) || 0));
+      const filterLang = document.getElementById('optFilterLang').value.trim();
+      const flags = ['node scripts/sync-profile.js', `--layout=${layout}`, `--max-additional=${maxVal}`];
+      if (filterLang) flags.push(`--filter-lang=${filterLang}`);
+      if (document.getElementById('optPinned').checked) flags.push('--pinned');
+      if (document.getElementById('optReleases').checked) flags.push('--show-releases');
+      if (document.getElementById('optForks').checked) flags.push('--include-forks');
+      if (document.getElementById('optUpdated').checked) flags.push('--show-updated');
+      if (document.getElementById('optTopics').checked) flags.push('--show-topics');
+      if (!document.getElementById('optSummary').checked) flags.push('--no-summary');
+      if (document.getElementById('optDryRun').checked) flags.push('--dry-run');
+      outSync.textContent = flags.join(' ');
+
+      const dark = document.getElementById('optDarkSnake').value.toUpperCase();
+      const light = document.getElementById('optLightSnake').value.toUpperCase();
+      const gif = document.getElementById('optGif').checked;
+      outSnake.textContent = `snake.yml inputs -> dark_snake_color: ${dark} | light_snake_color: ${light} | export_gif: ${gif}`;
+      outJson.textContent = buildSettingsJson(activePreset);
+    }
+
+    ids.forEach((id) => document.getElementById(id).addEventListener('input', updateOutputs));
+    updateOutputs();
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1400);
+    }
+    function copyText(text, label) {
+      navigator.clipboard?.writeText(text).then(() => showToast(label || 'Copied to clipboard'));
+    }
+
+    document.getElementById('btnCopySync').addEventListener('click', () => copyText(outSync.textContent, 'Sync command copied'));
+    document.getElementById('btnCopyVal').addEventListener('click', () => copyText(outValidate.textContent, 'Validator command copied'));
+    document.getElementById('btnCopyJson').addEventListener('click', () => copyText(outJson.textContent, 'settings.json copied'));
+    document.getElementById('btnDownloadJson').addEventListener('click', () => {
+      const blob = new Blob([outJson.textContent], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'settings.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded settings.json');
+    });
+  </script>
+</body>
+</html>
